@@ -1,0 +1,31 @@
+{
+  "name": "authentication-service",
+  "version": "0.1.0",
+  "description": "Authentication API (Node.js + Redis + JWT)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "mocha --exit 'test/**/*.test.js'",
+    "dev": "nodemon src/index.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "argon2": "^0.30.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^6.0.1",
+    "joi": "^17.9.2",
+    "redis": "^4.6.7",
+    "swagger-ui-express": "^4.6.3",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {
+    "mocha": "^10.2.0",
+    "supertest": "^6.3.3",
+    "chai": "^4.3.7",
+    "nodemon": "^2.0.22"
+  }
+}

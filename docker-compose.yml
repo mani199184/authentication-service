@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: basicauth_redis
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: basicauth_app
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      ACCESS_TOKEN_EXPIRES_SECONDS: 900
+      BASE_URL: http://localhost:3000
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+# Notes:
+# - Provide JWT_SECRET via environment or an env file when running compose:
+#   JWT_SECRET=strongsecret docker compose up --build
+# - For CI use, set NODE_ENV=test and tune the compose file to use ephemeral volumes.
